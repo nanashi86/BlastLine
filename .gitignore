@@ -1,0 +1,23 @@
+# Dependencies and build output
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+
+# Secrets. .env.example has no real values and stays tracked.
+.env
+.env.local
+.env*.local
+
+# Local databases and uploads
+/data/
+data/*.db
+data/*.db-*
+data/*.sqlite*
+/data/uploads/
+/public/uploads/
+
+# Files BlastLine updates set aside for you to delete
+/_to_delete/
+
+blastline_dump.txt
