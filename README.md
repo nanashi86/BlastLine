@@ -2,6 +2,8 @@
 
 Pick a template, drop in recipients, send. Campaigns are optional.
 
+**[Try the live demo](https://nanashi86.github.io/BlastLine/)**: the full app running in your browser, with simulated sending and sample Salesforce data. Nothing is actually sent.
+
 BlastLine is a self-hosted tool for email blasts and broadcast faxes, built to replace a paid Salesforce marketing add-on for teams that mostly need to send updates to the people already in their CRM. It reads audiences straight from Salesforce, respects opt-outs, and writes results back to Salesforce Campaigns, without a per-contact license.
 
 ## What it does
@@ -169,6 +171,17 @@ For a serverless host like Vercel, set `DISPATCH_MODE=chunked`. The page then se
 
 - Open and click reporting
 - User accounts (`BASIC_AUTH` is one shared sign-in)
+
+## The live demo
+
+The demo on GitHub Pages is the real app, not a mock-up. `npm run build:demo` exports the screens as static files, and the server code runs in the browser instead:
+
+- A service worker catches every `/api/...` request and hands it to the page, which runs the real route handlers.
+- The database is SQLite compiled to WebAssembly (sql.js), saved in the visitor's browser.
+- Small stand-ins in `src/demo/shims/` cover the Node-only pieces (crypto, the SQLite driver, Next's server helpers).
+- Email and fax use the mock providers, and Salesforce uses sample data.
+
+`.github/workflows/demo.yml` rebuilds and publishes it on every push to `main`. In the repository's Settings > Pages, set Source to **GitHub Actions** once.
 
 ## License
 

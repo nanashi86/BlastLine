@@ -21,3 +21,7 @@ data/*.sqlite*
 /_to_delete/
 
 blastline_dump.txt
+
+# GitHub Pages demo build
+/.demo-build/
+/demo-dist/
